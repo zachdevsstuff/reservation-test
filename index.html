@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Ordering & Reservation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<header style="text-align:center; background: #f8f9fa; font-family: 'Poppins', sans-serif">
+  <h1>Customer Name:</h1>
+  <input type="text">
+<br> <br>
+  <h1>Contact No.:</h1>
+  <input type="tel">
+<br> <br>
+  <h1>What food would you like to reserve?</h1>
+  <p>Small food businesses are only available.</p>
+  <select>
+    <option value="Siomai sa Tisa">Siomai sa Tisa</option>
+	<option value="Pungko^2">Pungko^2</option>
+	<option value="Milk tea">Milk tea</option>
+	<option value="sa balay nalang">Sa balay nalang ₱67</option>
+  </select>
+ <br> <br>
+   <h1>Where is your location?</h1>
+   <select>
+    <option value="Philippines">Philippines (free shipping)</option>
+	<option value="Outerspace">Outerspace(million billion)</option>
+   </select>
+ <br> <br>
+   <h1>What time for pickup?</h1>
+   <input type="time">
+<br> <br>
+<input type="submit" value="Submit" onclick="document.getElementById('tanginanyo').showModal()">
+
+<dialog id="tanginanyo">
+  <p>kaon dira</p>
+  <button onclick="document.getElementById('tanginanyo').close()">OK</button>
+</dialog>
+</header>
+</body>
+</html>
