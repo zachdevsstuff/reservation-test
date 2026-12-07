@@ -8,31 +8,31 @@
 <body>
 <header style="text-align:center; background: #f8f9fa; font-family: 'Poppins', sans-serif">
   <h2>Customer Login</h2>
-<input type="text" placeholder="Username">
-<input type="password" placeholder="Password">
-<button onclick="alert('account has been registered')">Register</button> <button onclick="alert('Logged in!')">Login</button> 
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="saveEverything(); alert('account has been registered!')">Register</button> <button onclick="saveEverything(); alert('Logged in!')">Login</button> 
 <p><i><b>to do list:</p>
-<li style="color:red">**need pa mga cookies or something para ma save inig refresh</li>
+<li style="color:green"><del>**need pa mga cookies or something para ma save inig refresh</del> LOCALSTORAGE ADDED YIPPI</li>
 <li style="color:orange">*need to link a css file to this page</li>
 <li>hide admin interface and add a password</li>
 <li>add quantity(qty) and price calculation</li>
 </i></b>
 <hr>
 <h2>Menu & Product Details</h2>
-<p><b>Siomai sa Tisa</b> - ₱45 (5 pcs w/ chili garlic) — <i>In stock</i></p>
-<p><b>Pungko^2 Bundle</b> - ₱85 (Ngohiong, Puso) — <i>In stock</i></p>
-<p><b>Sushi Tray</b> - ₱180 (crab & mango) — <i>Out of stock (Reserve Only)</i></p>
+<p><b>Siomai sa Tisa</b> - ₱45 (5 pcs w/ chili garlic) - <i>In stock</i></p>
+<p><b>Pungko^2 Bundle</b> - ₱85 (Ngohiong, Puso) - <i>In stock</i></p>
+<p><b>Sushi Tray</b> - ₱180 (crab & mango) - <i>Out of stock (Reserve Only)</i></p>
 <p><b>Milk tea</b> - ₱65 (matcha & cappuchino) - <i>In stock</i></p>
 <hr>
   <h3>Customer Name:</h3>
-  <input type="text">
+  <input type="text" id="customerName" placeholder="Customer Name">
 <br> <br>
-  <h3>Contact No.:(do<b> NOT</b> put ur real number)</h3>
-  <input type="tel">
+  <h3>Contact No.:(do<b> NOT</b> put ur real number)</h3> <br>
+  <input type="tel" id="contactNo" placeholder="0912-345-6789">
 <br> <br>
   <h3>What food would you like to reserve?</h3>
   <p>Small food businesses are only available.</p>
-  <select>
+  <select id="orderSelect">
     <option value="Siomai sa Tisa">Siomai sa Tisa</option>
 	<option value="Pungko^2">Pungko^2</option>
 	<option value="Milk tea">Milk tea</option>
@@ -41,13 +41,13 @@
   </select>
  <br> <br>
    <h3>Order type:</h3>
-	<select>
+	<select id="orderType">
 	 <option value="Immediate Order">Immediate order</option>
 	 <option value="Batch reservation">batch reservation</option>
 	</select>
  <br> <br>
    <h3>Where is your location?</h3>
-    <select>
+    <select id="orderLocation">
 	 <option value="Tisa">Tisa</option>
 	 <option value="Guadalupe">Guadalupe</option>
 	 <option value="Lahug">Lahug</option>
@@ -55,9 +55,9 @@
 	</select>
  <br> <br>
    <h3>What time for pickup?</h3>
-   <input type="time">
+   <input type="time" id="orderTime">
 <br> <br>
-<input type="submit" value="Submit" onclick="document.getElementById('reservation').showModal()">
+<input type="submit" value="Submit" onclick="saveEverything(); document.getElementById('reservation').showModal()">
 <hr>
 <h3 style="color:lightgray">-----administrator stuff-----</h3>
 <div style="background-color: #e9ecef; padding: 15px; border-radius: 8px;">
@@ -90,5 +90,41 @@
   <button onclick="document.getElementById('reservation').close()">OK</button>
 </dialog>
 </header>
+
+
+<!--THANK YOU W3SCHOOLS AND PAPA GOOGLE :sob:--!>
+<script>
+if (typeof(Storage) !== "undefined") {
+   if (localStorage.getItem("savedUsername")) {
+   document.getElementById("username").value = localStorage.getItem("savedUsername");
+  }
+}  
+  if (localStorage.getItem("savedPassword")) {
+  document.getElementById("password").value = localStorage.getItem("savedPassword");
+  }
+if (typeof(Storage) !== "undefined") {
+  // after page refresh
+  document.getElementById("customerName").value = localStorage.getItem("savedName");
+  document.getElementById("contactNo").value = localStorage.getItem("savedContactNo");
+  document.getElementById("orderSelect").value = localStorage.getItem("savedOrderSelect");
+  document.getElementById("orderType").value = localStorage.getItem("savedOrderType");
+  document.getElementById("orderLocation").value = localStorage.getItem("savedOrderLocation");
+  document.getElementById("orderTime").value = localStorage.getItem("savedOrderTime");
+  }
+  // after submit:
+  function saveEverything() {
+  if (typeof(Storage) !== "undefined") {
+  localStorage.setItem("savedUsername" , document.getElementById("username").value);
+  localStorage.setItem("savedPassword" , document.getElementById("password").value);
+  localStorage.setItem("savedName" , document.getElementById("customerName").value);
+  localStorage.setItem("savedContactNo" , document.getElementById("contactNo").value);
+  localStorage.setItem("savedOrderSelect" , document.getElementById("orderSelect").value);
+  localStorage.setItem("savedOrderType" , document.getElementById("orderType").value);
+  localStorage.setItem("savedOrderLocation" , document.getElementById("orderLocation").value);
+  localStorage.setItem("savedOrderTime" , document.getElementById("orderTime").value);
+  }
+}
+</script>
+
 </body>
 </html>
