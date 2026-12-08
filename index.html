@@ -12,10 +12,10 @@
 <input type="password" id="password" placeholder="Password">
 <button onclick="saveEverything(); alert('account has been registered!')">Register</button> <button onclick="saveEverything(); alert('Logged in!')">Login</button> 
 <p><i><b>to do list:</p>
-<li style="color:green"><del>**need pa mga cookies or something para ma save inig refresh</del> LOCALSTORAGE ADDED YIPPI</li>
-<li style="color:orange">*need to link a css file to this page</li>
-<li>hide admin interface and add a password</li>
-<li>add quantity(qty) and price calculation</li>
+  <li style="color:green"><del>**need pa mga cookies or something para ma save inig refresh</del></li>
+  <li style="color:gray">*need to link a css file to this page (Not neccessary<span style="font-size:10px"> unless need si maam ug design</span>)</li>
+  <li style="color:green"><del>*hide admin interface and add a password</del></li>
+  <li style="color:green"><del>*add quantity(qty) and price calculation</del></li>
 </i></b>
 <hr>
 <h2>Menu & Product Details</h2>
@@ -32,14 +32,17 @@
 <br> <br>
   <h3>What food would you like to reserve?</h3>
   <p>Small food businesses are only available.</p>
-  <select id="orderSelect">
+  <select id="orderSelect" onchange="calcTotal()">
     <option value="Siomai sa Tisa">Siomai sa Tisa</option>
 	<option value="Pungko^2">Pungko^2</option>
 	<option value="Milk tea">Milk tea</option>
 	<option value="Sushi Tray">Sushi tray</option>
 	<option value="sa balay nalang">Sa balay nalang ₱67</option>
   </select>
- <br> <br>
+  <h3>Quantity:</h3>
+  <input type="number" id="orderQty" value="1" min="1" oninput="calcTotal()">
+  <p>Total:₱<span id="totalPrice">45</span></p>
+ <br>
    <h3>Order type:</h3>
 	<select id="orderType">
 	 <option value="Immediate Order">Immediate order</option>
@@ -59,8 +62,10 @@
 <br> <br>
 <input type="submit" value="Submit" onclick="saveEverything(); document.getElementById('reservation').showModal()">
 <hr>
-<h3 style="color:lightgray">-----administrator stuff-----</h3>
-<div style="background-color: #e9ecef; padding: 15px; border-radius: 8px;">
+<h3 style="color:lightgray">-----BUSINESS ADMINS ONLY!-----</h3>
+<h6>password is 1234</h6>
+<input type="password" id="adminPwd" onkeydown="if (event.key === 'Enter') unlockAdmin()" placeholder="Type password:">
+<div id="adminStuff" style="background-color: #e9ecef; padding: 15px; border-radius: 8px; display: none;">
 <table style="border: 1px solid black; margin: auto; width:100%">
   <tr>
    <th>Customer</th>
@@ -94,6 +99,7 @@
 
 <!--THANK YOU W3SCHOOLS AND PAPA GOOGLE :sob:--!>
 <script>
+//in case nothing is entered
 if (typeof(Storage) !== "undefined") {
    if (localStorage.getItem("savedUsername")) {
    document.getElementById("username").value = localStorage.getItem("savedUsername");
@@ -102,6 +108,7 @@ if (typeof(Storage) !== "undefined") {
   if (localStorage.getItem("savedPassword")) {
   document.getElementById("password").value = localStorage.getItem("savedPassword");
   }
+  
 if (typeof(Storage) !== "undefined") {
   // after page refresh
   document.getElementById("customerName").value = localStorage.getItem("savedName");
@@ -122,7 +129,32 @@ if (typeof(Storage) !== "undefined") {
   localStorage.setItem("savedOrderType" , document.getElementById("orderType").value);
   localStorage.setItem("savedOrderLocation" , document.getElementById("orderLocation").value);
   localStorage.setItem("savedOrderTime" , document.getElementById("orderTime").value);
+  
+        /*ok this looks like hieroglyphics but basically after you press submit it saves the ids using setItem then
+        as you refresh the page this script runs and retrieves the ids using getItem and remembers your inputs
+        */
   }
+}
+//jusq kadaghan ug error :sob:
+ function calcTotal() {
+	let x = document.getElementById("orderSelect").value;
+	let y = document.getElementById("orderQty").value;
+	let price = 0;
+	 if (x === "Siomai sa Tisa") {price = 45;} 
+	 if (x === "Pungko^2") {price = 85;} 
+	 if (x === "Milk tea") {price = 65;} 
+	 if (x === "Sushi Tray") {price = 180;} 
+	 if (x === "sa balay nalang") {price = 67;}
+	 document.getElementById("totalPrice").innerHTML = price * y //innerHTML because its plain text, otherwise, <.value> for input.
+}
+ function unlockAdmin(){
+    let adminPwd = document.getElementById("adminPwd").value
+    if (adminPwd === "1234") {	
+	document.getElementById("adminStuff").style.display = "block"; //block somehow means visible btw
+	}
+	else {
+	alert("Wrong password");
+    }
 }
 </script>
 
