@@ -10,24 +10,18 @@
   <h2>Customer Login</h2>
 <input type="text" id="username" placeholder="Username">
 <input type="password" id="password" placeholder="Password">
-<button onclick="saveEverything(); alert('account has been registered!')">Register</button> <button onclick="saveEverything(); alert('Logged in!')">Login</button> 
-<p><i><b>to do list:</p>
-  <li style="color:green"><del>**need pa mga cookies or something para ma save inig refresh</del></li>
-  <li style="color:gray">*need to link a css file to this page (Not neccessary<span style="font-size:10px"> unless need si maam ug design</span>)</li>
-  <li style="color:green"><del>*hide admin interface and add a password</del></li>
-  <li style="color:green"><del>*add quantity(qty) and price calculation</del></li>
-</i></b>
+<button onclick="saveEverything(); alert('Account has been registered!')">Register</button> <button onclick="saveEverything(); alert('Logged in!')">Login</button> 
 <hr>
 <h2>Menu & Product Details</h2>
 <p><b>Siomai sa Tisa</b> - ₱45 (5 pcs w/ chili garlic) - <i>In stock</i></p>
 <p><b>Pungko^2 Bundle</b> - ₱85 (Ngohiong, Puso) - <i>In stock</i></p>
-<p><b>Sushi Tray</b> - ₱180 (crab & mango) - <i>Out of stock (Reserve Only)</i></p>
+<p><b>Sushi Tray</b> - ₱180 (crab & mango) - <i>In stock</i></p>
 <p><b>Milk tea</b> - ₱65 (matcha & cappuchino) - <i>In stock</i></p>
 <hr>
   <h3>Customer Name:</h3>
   <input type="text" id="customerName" placeholder="Customer Name">
 <br> <br>
-  <h3>Contact No.:(do<b> NOT</b> put ur real number)</h3> <br>
+  <h3>Contact No.:(do<b> NOT</b> put your real number)</h3> <br>
   <input type="tel" id="contactNo" placeholder="0912-345-6789">
 <br> <br>
   <h3>What food would you like to reserve?</h3>
@@ -37,7 +31,6 @@
 	<option value="Pungko^2">Pungko^2</option>
 	<option value="Milk tea">Milk tea</option>
 	<option value="Sushi Tray">Sushi tray</option>
-	<option value="sa balay nalang">Sa balay nalang ₱67</option>
   </select>
   <h3>Quantity:</h3>
   <input type="number" id="orderQty" value="1" min="1" oninput="calcTotal()">
@@ -46,7 +39,7 @@
    <h3>Order type:</h3>
 	<select id="orderType">
 	 <option value="Immediate Order">Immediate order</option>
-	 <option value="Batch reservation">batch reservation</option>
+	 <option value="Batch reservation">Batch reservation</option>
 	</select>
  <br> <br>
    <h3>Where is your location?</h3>
@@ -63,7 +56,7 @@
 <input type="submit" value="Submit" onclick="saveEverything(); document.getElementById('reservation').showModal()">
 <hr>
 <h3 style="color:lightgray">-----BUSINESS ADMINS ONLY!-----</h3>
-<h6>password is 1234</h6>
+<h6>password is "bituin ng mindanao"</h6>
 <input type="password" id="adminPwd" onkeydown="if (event.key === 'Enter') unlockAdmin()" placeholder="Type password:">
 <div id="adminStuff" style="background-color: #e9ecef; padding: 15px; border-radius: 8px; display: none;">
 <table style="border: 1px solid black; margin: auto; width:100%">
@@ -97,10 +90,10 @@
 </header>
 
 
-<!--THANK YOU W3SCHOOLS AND PAPA GOOGLE :sob:--!>
+<!--THANK YOU W3SCHOOLS AND PAPA GOOGLE :sob:-->
+
 <script>
-//in case nothing is entered
-if (typeof(Storage) !== "undefined") {
+if (typeof(Storage) !== "undefined") { //means that it checks if the browser supports saving data.
    if (localStorage.getItem("savedUsername")) {
    document.getElementById("username").value = localStorage.getItem("savedUsername");
   }
@@ -136,6 +129,7 @@ if (typeof(Storage) !== "undefined") {
   }
 }
 //jusq kadaghan ug error :sob:
+
  function calcTotal() {
 	let x = document.getElementById("orderSelect").value;
 	let y = document.getElementById("orderQty").value;
@@ -144,16 +138,15 @@ if (typeof(Storage) !== "undefined") {
 	 if (x === "Pungko^2") {price = 85;} 
 	 if (x === "Milk tea") {price = 65;} 
 	 if (x === "Sushi Tray") {price = 180;} 
-	 if (x === "sa balay nalang") {price = 67;}
-	 document.getElementById("totalPrice").innerHTML = price * y //innerHTML because its plain text, otherwise, <.value> for input.
+	 document.getElementById("totalPrice").innerHTML = price * y //innerHTML because its plain text (<p>), otherwise, <.value> for input.
 }
  function unlockAdmin(){
     let adminPwd = document.getElementById("adminPwd").value
-    if (adminPwd === "1234") {	
+    if (adminPwd === "bituin ng mindanao") {	
 	document.getElementById("adminStuff").style.display = "block"; //block somehow means visible btw
 	}
 	else {
-	alert("Wrong password");
+	alert("Wrong password!");
     }
 }
 </script>
